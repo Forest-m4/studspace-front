@@ -9,6 +9,7 @@ export interface NewBookingDraft {
   spaceId: number
   firstName: string
   lastName: string
+  studentGroup: string
   dateISO: string
   dateLabel: string
   fromTime: string

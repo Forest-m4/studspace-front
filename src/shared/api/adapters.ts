@@ -9,7 +9,8 @@ import type { Space, SpaceEquipment } from '@/entities/space'
 import type { User } from '@/entities/user'
 import type { components } from './schema'
 type ApiUser = components['schemas']['entities.User']
-type ApiBooking = components['schemas']['api.Booking']
+type ApiBooking = components['schemas']['api.Booking'] & { student_group?: string }
+type ApiAdminBooking = components['schemas']['api.AdminBooking'] & { student_group?: string }
 function equipment(amenity: components['schemas']['entities.Amenity']): SpaceEquipment {
   const icon = amenity.icon?.toLowerCase() ?? ''
   return { icon: icon.includes('wifi') ? 'wifi' : icon.includes('board') ? 'whiteboard' : icon.includes('projector') ? 'projector' : 'table', label: amenity.name ?? 'Оборудование' }
@@ -36,7 +37,7 @@ export function mapApiScheduleToView(schedule?: components['schemas']['api.Sched
   return { spaces, items: schedule?.items?.map(item => ({ id: item.booking_id!, startTime: item.starts_at ?? '', endTime: item.ends_at ?? '', spaceId: item.space_id!, spaceName: spaces.find(s => s.id === item.space_id)?.name ?? '', title: item.title ?? '', status: item.status, ownerName: item.owner_name, type: 'booking', isMine: item.is_mine })) ?? [] }
 }
 export function mapApiBookingsToMyBookings(items: ApiBooking[] | undefined, tab: MyBookingTab): MyBooking[] {
-  return items?.map(item => ({ id: String(item.booking_id), bookingId: item.booking_id, firstName: item.first_name, lastName: item.last_name, tab, status: item.status ?? 'pending',
+  return items?.map(item => ({ id: String(item.booking_id), bookingId: item.booking_id, firstName: item.first_name, lastName: item.last_name, studentGroup: item.student_group, tab, status: item.status ?? 'pending',
     createdAtLabel: formatCreatedAt(item.created_at), dateTimeLabel: formatShortDateTime(item.starts_at, item.ends_at),
     spaceAndPeople: (item.space?.name ?? 'Помещение') + ' · ' + (item.people_count ?? 0) + ' чел.',
     title: item.title, purpose: item.purpose ?? '', peopleCount: item.people_count, rejectReason: item.reject_reason?.text,
@@ -45,13 +46,13 @@ export function mapApiBookingsToMyBookings(items: ApiBooking[] | undefined, tab:
 export function mapApiAdminStatusToTab(status?: components['schemas']['entities.BookingStatus']): RequestTab {
   return ['approved', 'completed', 'cancelled'].includes(status ?? '') ? 'approved' : ['rejected', 'withdrawn'].includes(status ?? '') ? 'rejected' : 'new'
 }
-export function mapApiAdminBookingToRequest(booking?: components['schemas']['api.AdminBooking'], spaces: components['schemas']['api.Space'][] = []): BookingRequest {
+export function mapApiAdminBookingToRequest(booking?: ApiAdminBooking, spaces: components['schemas']['api.Space'][] = []): BookingRequest {
   const capacity = spaces.find(space => space.space_id === booking?.space?.space_id)?.capacity
   const decision = booking?.decision
   return { id: String(booking?.booking_id), bookingId: booking?.booking_id, status: mapApiAdminStatusToTab(booking?.status), bookingStatus: booking?.status ?? 'pending',
     applicantInitials: ((booking?.first_name?.[0] ?? '') + (booking?.last_name?.[0] ?? '')).toUpperCase(),
     vkUserId: booking?.user?.vk_user_id, createdAtLabel: formatCreatedAt(booking?.created_at), spaceName: booking?.space?.name ?? '',
-    capacityLabel: capacity ? 'до ' + capacity + ' чел.' : '', lastName: booking?.last_name ?? '', firstName: booking?.first_name ?? '',
+    capacityLabel: capacity ? 'до ' + capacity + ' чел.' : '', lastName: booking?.last_name ?? '', firstName: booking?.first_name ?? '', studentGroup: booking?.student_group ?? '',
     dateLabel: formatDateLabel(booking?.starts_at), fromTime: formatTime(booking?.starts_at), toTime: formatTime(booking?.ends_at),
     title: booking?.title ?? '', purpose: booking?.purpose ?? '', peopleCount: booking?.people_count ?? 0, peopleLimit: capacity,
     warningText: booking?.conflicts?.map(item => 'Пересекается с заявкой ' + (item.owner_name || '№' + item.booking_id) + ' (' + formatTime(item.starts_at) + '–' + formatTime(item.ends_at) + ')').join('\n') || undefined,
