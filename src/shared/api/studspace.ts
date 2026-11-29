@@ -2,8 +2,8 @@ import { api } from './client'
 import { ApiRequestError } from './errors'
 import type { components } from './schema'
 export type AdminTab = 'new' | 'approved' | 'rejected'
-// Applicant names are sent by the form; persistence requires server support.
-export type CreateBookingInput = components['schemas']['api.CreateBookingRequest'] & { first_name: string; last_name: string }
+export type CreateBookingInput = components['schemas']['api.CreateBookingRequest']
+export type RescheduleBookingInput = components['schemas']['api.RescheduleBookingRequest']
 function required<T>(data: T | undefined): T {
   if (data === undefined) throw new ApiRequestError(502, 'Сервер вернул пустой ответ. Попробуйте ещё раз.')
   return data
@@ -35,7 +35,7 @@ export async function createBooking(body: CreateBookingInput) {
 export async function withdrawBooking(id: number) {
   const { data } = await api.POST('/bookings/{id}/withdraw', { params: { path: { id } } }); return required(data)
 }
-export async function rescheduleBooking(id: number, body: components['schemas']['api.RescheduleBookingRequest']) {
+export async function rescheduleBooking(id: number, body: RescheduleBookingInput) {
   const { data } = await api.POST('/bookings/{id}/reschedule', { params: { path: { id } }, body }); return required(data)
 }
 export async function cancelBooking(id: number) {

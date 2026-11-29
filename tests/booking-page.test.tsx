@@ -20,10 +20,12 @@ it('keeps the entered booking after a server refusal, and navigates only on succ
   render(<SessionContext.Provider value={{ user: { user_id: 1, first_name: 'Анна', last_name: 'Казак' }, setUser }}><RouterProvider router={router} /></SessionContext.Provider>)
   const firstName = await screen.findByRole('textbox', { name: 'Имя', exact: true }) as HTMLInputElement
   const lastName = screen.getByRole('textbox', { name: 'Фамилия', exact: true }) as HTMLInputElement
+  const studentGroup = screen.getByRole('textbox', { name: 'Студ. группа', exact: true }) as HTMLInputElement
   expect(firstName.value).toBe('Анна')
   expect(lastName.value).toBe('Казак')
   fireEvent.change(firstName, { target: { value: '  Мария  ' } })
   fireEvent.change(lastName, { target: { value: 'Петрова-Соколова' } })
+  fireEvent.change(studentGroup, { target: { value: '25ВВВ4' } })
   fireEvent.change(await screen.findByLabelText('Название мероприятия'), { target: { value: 'Встреча клуба' } })
   fireEvent.change(screen.getByLabelText('Для чего'), { target: { value: 'Обсудить проект' } })
   const submit = screen.getByRole('button', { name: 'Отправить заявку' })
@@ -36,7 +38,7 @@ it('keeps the entered booking after a server refusal, and navigates only on succ
   expect((screen.getByLabelText('Название мероприятия') as HTMLInputElement).value).toBe('Встреча клуба')
   fireEvent.click(submit)
   await screen.findByRole('heading', { name: 'Ваши заявки' })
-  expect(create).toHaveBeenLastCalledWith(expect.objectContaining({ first_name: 'Мария', last_name: 'Петрова-Соколова', title: 'Встреча клуба', starts_at: '2099-12-01T15:00:00+03:00' }))
+  expect(create).toHaveBeenLastCalledWith(expect.objectContaining({ first_name: 'Мария', last_name: 'Петрова-Соколова', student_group: '25ВВВ4', title: 'Встреча клуба', starts_at: '2099-12-01T15:00:00+03:00' }))
   expect(setUser).not.toHaveBeenCalled()
 })
 
@@ -49,6 +51,7 @@ it.each(['initial', 'appeared'] as const)('blocks a pending application interval
   const create = vi.spyOn(bookingApi, 'createBooking')
   const router = createMemoryRouter([{ path: '/bookings/new', element: <NewBookingPage /> }], { initialEntries: ['/bookings/new?spaceId=2&date=2099-12-01&from=15:30&to=16:00'] })
   render(<SessionContext.Provider value={{ user: { user_id: 1, first_name: 'Анна', last_name: 'Казак' }, setUser: vi.fn() }}><RouterProvider router={router} /></SessionContext.Provider>)
+  fireEvent.change(await screen.findByRole('textbox', { name: 'Студ. группа', exact: true }), { target: { value: '25ВВВ4' } })
   fireEvent.change(await screen.findByLabelText('Название мероприятия'), { target: { value: 'Новая встреча' } })
   fireEvent.change(screen.getByLabelText('Для чего'), { target: { value: 'Обсудить проект' } })
   const submit = screen.getByRole('button', { name: 'Отправить заявку' })

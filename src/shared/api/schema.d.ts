@@ -536,7 +536,10 @@ export interface paths {
             };
         };
         put?: never;
-        /** Создать заявку на бронь */
+        /**
+         * Создать заявку на бронь
+         * @description Имя и фамилию можно изменить для этой заявки через first_name и last_name. Если поле не передано или null, используется значение из профиля. Профиль не меняется.
+         */
         post: {
             parameters: {
                 query?: never;
@@ -1554,6 +1557,7 @@ export interface components {
             space?: components["schemas"]["api.BookingSpace"];
             starts_at?: string;
             status?: components["schemas"]["entities.BookingStatus"];
+            student_group?: string;
             title?: string;
             user?: components["schemas"]["entities.User"];
         };
@@ -1590,6 +1594,7 @@ export interface components {
             space?: components["schemas"]["api.BookingSpace"];
             starts_at?: string;
             status?: components["schemas"]["entities.BookingStatus"];
+            student_group?: string;
             title?: string;
         };
         "api.BookingDecision": {
@@ -1629,11 +1634,17 @@ export interface components {
         "api.CreateBookingRequest": {
             /** Format: date-time */
             ends_at: string;
+            /** @description Имя для этой заявки; если не передано или null — из профиля. От 1 до 100 символов. */
+            first_name?: string;
+            /** @description Фамилия для этой заявки; если не передана или null — из профиля. От 1 до 100 символов. */
+            last_name?: string;
             people_count: number;
             purpose: string;
             space_id: number;
             /** Format: date-time */
             starts_at: string;
+            /** @description Учебная группа, обязательное поле, от 1 до 100 символов. */
+            student_group: string;
             title: string;
         };
         "api.Home": {

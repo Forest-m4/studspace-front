@@ -19,6 +19,7 @@ export const MOCK_NEW_BOOKING_DRAFT: NewBookingDraft = {
   spaceId: 2,
   firstName: 'Анна',
   lastName: 'Соколова',
+  studentGroup: '25ВВВ4',
   dateISO: '2026-10-16',
   dateLabel: 'Пятница, 16 октября',
   fromTime: '15:00',

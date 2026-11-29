@@ -13,6 +13,7 @@ export interface BookingRequest {
   capacityLabel: string
   lastName: string
   firstName: string
+  studentGroup?: string
   dateLabel: string
   fromTime: string
   toTime: string

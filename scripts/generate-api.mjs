@@ -8,7 +8,9 @@ const { openapi } = await converter.convertObj(input, {})
 // These constraints are enforced by the backend but absent from its Swagger annotations.
 for (const name of ['api.CreateBookingRequest', 'api.RescheduleBookingRequest']) {
   const schema = openapi.components.schemas[name]
-  schema.required = name.includes('Create') ? ['space_id', 'title', 'starts_at', 'ends_at', 'purpose', 'people_count'] : ['starts_at', 'ends_at']
+  const documentedRequired = schema.required ?? []
+  const knownRequired = name.includes('Create') ? ['space_id', 'title', 'starts_at', 'ends_at', 'purpose', 'people_count'] : ['starts_at', 'ends_at']
+  schema.required = [...new Set([...documentedRequired, ...knownRequired])]
   for (const field of ['starts_at', 'ends_at']) schema.properties[field].format = 'date-time'
 }
 fs.writeFileSync(path.resolve('src/shared/api/schema.d.ts'), astToString(await openapiTS(openapi)))

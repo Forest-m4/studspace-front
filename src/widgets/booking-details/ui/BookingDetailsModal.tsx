@@ -31,6 +31,7 @@ export function BookingDetailsModal({ booking, ownerName, loadDetails, onClose }
       <div className="col-span-2"><Detail label="Дата">{formatDateLabel(details.starts_at)}</Detail></div>
       <Detail label="С">{formatTime(details.starts_at)}</Detail><Detail label="До">{formatTime(details.ends_at)}</Detail>
       {applicant && <div className="col-span-2"><Detail label="Заявитель">{applicant}</Detail></div>}
+      {details.student_group && <div className="col-span-2"><Detail label="Студенческая группа">{details.student_group}</Detail></div>}
       {full && <><div className="col-span-2"><Detail label="Для чего">{details.purpose || 'Не указано'}</Detail></div>
         <Detail label="Количество человек">{details.people_count ?? 'Не указано'}</Detail>
         {details.created_at && <Detail label="Заявка создана">{formatDateLabel(details.created_at)}, {formatTime(details.created_at)}</Detail>}

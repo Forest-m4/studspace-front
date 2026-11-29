@@ -32,11 +32,12 @@ export function NewBookingForm({ spaceOptions, draft, onChange, onOpenDatePicker
         })}</div>{fieldError('space_id')}
       </fieldset>
       <div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-3 gap-3">
           <label className="field-label">Имя<input className="field-input mt-2" autoComplete="given-name" value={draft.firstName} maxLength={100} required readOnly={reschedule} disabled={busy} aria-invalid={Boolean(fields.first_name)} aria-describedby={fields.first_name ? 'error-first_name' : 'booking-name-hint'} onChange={event => change({ firstName: event.target.value })} />{fieldError('first_name')}</label>
           <label className="field-label">Фамилия<input className="field-input mt-2" autoComplete="family-name" value={draft.lastName} maxLength={100} required readOnly={reschedule} disabled={busy} aria-invalid={Boolean(fields.last_name)} aria-describedby={fields.last_name ? 'error-last_name' : 'booking-name-hint'} onChange={event => change({ lastName: event.target.value })} />{fieldError('last_name')}</label>
+          <label className="field-label">Студ. группа<input className="field-input mt-2" value={draft.studentGroup} maxLength={100} required readOnly={reschedule} disabled={busy} aria-invalid={Boolean(fields.student_group)} aria-describedby={fields.student_group ? 'error-student_group' : 'booking-name-hint'} onChange={event => change({ studentGroup: event.target.value })} />{fieldError('student_group')}</label>
         </div>
-        <p id="booking-name-hint" className="mt-1 text-[12px] text-brand-muted">{reschedule ? 'Имя из исходной заявки. При переносе меняются помещение, дата и время.' : 'Можно изменить для этой заявки. Данные профиля не изменятся.'}</p>
+        <p id="booking-name-hint" className="mt-1 text-[12px] text-brand-muted">{reschedule ? 'Данные ответственного берутся из исходной заявки.' : 'Данные ответственного можно изменить для этой заявки. Профиль не изменится.'}</p>
       </div>
       <div><p className="field-label mb-2">Дата</p><button type="button" disabled={busy} onClick={onOpenDatePicker} className="field-input flex items-center justify-between text-left"><span className="flex items-center gap-2"><CalendarDays size={17} />{draft.dateLabel}</span><ChevronDown size={17} /></button></div>
       <div className="grid grid-cols-2 gap-3">

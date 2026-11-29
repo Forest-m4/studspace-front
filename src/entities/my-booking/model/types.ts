@@ -6,6 +6,7 @@ export interface MyBooking {
   bookingId?: number
   firstName?: string
   lastName?: string
+  studentGroup?: string
   tab: MyBookingTab
   status: MyBookingStatus
   createdAtLabel?: string
