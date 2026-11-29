@@ -9,8 +9,8 @@ import type { Space, SpaceEquipment } from '@/entities/space'
 import type { User } from '@/entities/user'
 import type { components } from './schema'
 type ApiUser = components['schemas']['entities.User']
-type ApiBooking = components['schemas']['api.Booking'] & { student_group?: string }
-type ApiAdminBooking = components['schemas']['api.AdminBooking'] & { student_group?: string }
+type ApiBooking = components['schemas']['api.Booking']
+type ApiAdminBooking = components['schemas']['api.AdminBooking']
 function equipment(amenity: components['schemas']['entities.Amenity']): SpaceEquipment {
   const icon = amenity.icon?.toLowerCase() ?? ''
   return { icon: icon.includes('wifi') ? 'wifi' : icon.includes('board') ? 'whiteboard' : icon.includes('projector') ? 'projector' : 'table', label: amenity.name ?? 'Оборудование' }

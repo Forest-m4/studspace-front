@@ -2,9 +2,8 @@ import { api } from './client'
 import { ApiRequestError } from './errors'
 import type { components } from './schema'
 export type AdminTab = 'new' | 'approved' | 'rejected'
-// Applicant data is sent by the form; persistence requires server support.
-export type CreateBookingInput = components['schemas']['api.CreateBookingRequest'] & { first_name: string; last_name: string; student_group: string }
-export type RescheduleBookingInput = components['schemas']['api.RescheduleBookingRequest'] & { student_group: string }
+export type CreateBookingInput = components['schemas']['api.CreateBookingRequest']
+export type RescheduleBookingInput = components['schemas']['api.RescheduleBookingRequest']
 function required<T>(data: T | undefined): T {
   if (data === undefined) throw new ApiRequestError(502, 'Сервер вернул пустой ответ. Попробуйте ещё раз.')
   return data

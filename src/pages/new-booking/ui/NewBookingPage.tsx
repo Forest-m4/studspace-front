@@ -66,7 +66,7 @@ export function NewBookingPage({ onClose }: NewBookingPageProps) {
       const currentErrors = validateBookingDraft(draft, currentAvailability)
       if (Object.keys(currentErrors).length) { setFields(currentErrors); availability.reload(); return }
       const payload = createBookingPayload(draft)
-      if (reschedule) await bookingApi.rescheduleBooking(source!.bookingId!, { space_id: payload.space_id, starts_at: payload.starts_at, ends_at: payload.ends_at, student_group: payload.student_group })
+      if (reschedule) await bookingApi.rescheduleBooking(source!.bookingId!, { space_id: payload.space_id, starts_at: payload.starts_at, ends_at: payload.ends_at })
       else await bookingApi.createBooking(payload)
       navigate(routes.bookings, { replace: true, state: { notice: reschedule ? 'Заявка на перенос отправлена. Прежняя бронь действует до одобрения.' : 'Заявка отправлена на рассмотрение.' } })
     } catch (reason) {

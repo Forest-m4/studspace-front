@@ -20,7 +20,7 @@ export function validateBookingDraft(draft: NewBookingDraft, availability?: Avai
   const payload = createBookingPayload(draft)
   if ([...payload.first_name].length < 1 || [...payload.first_name].length > 100) errors.first_name = 'Имя: от 1 до 100 символов'
   if ([...payload.last_name].length < 1 || [...payload.last_name].length > 100) errors.last_name = 'Фамилия: от 1 до 100 символов'
-  if ([...payload.student_group].length < 1 || [...payload.student_group].length > 50) errors.student_group = 'Группа: от 1 до 50 символов'
+  if ([...payload.student_group].length < 1 || [...payload.student_group].length > 100) errors.student_group = 'Группа: от 1 до 100 символов'
   if (!draft.spaceId) errors.space_id = 'Выберите помещение'
   if ([...payload.title].length < 1 || [...payload.title].length > 150) errors.title = 'Название: от 1 до 150 символов'
   if ([...payload.purpose].length < 1 || [...payload.purpose].length > 150) errors.purpose = 'Цель: от 1 до 150 символов'

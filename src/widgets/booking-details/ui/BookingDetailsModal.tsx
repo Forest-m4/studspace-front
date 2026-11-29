@@ -6,7 +6,7 @@ import { useAsyncData } from '@/shared/lib/useAsyncData'
 import { ErrorState, LoadingState } from '@/shared/ui/async-state/AsyncState'
 import { Modal } from '@/shared/ui/modal/Modal'
 
-type BookingEntity = components['schemas']['api.Booking'] & { student_group?: string }
+type BookingEntity = components['schemas']['api.Booking']
 interface Props {
   booking: BookingEntity
   ownerName?: string
