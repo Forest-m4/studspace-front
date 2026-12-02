@@ -4,5 +4,4 @@ export interface User {
   lastName: string
   status?: string
   role?: 'student' | 'admin'
-  notificationsAllowed?: boolean
 }

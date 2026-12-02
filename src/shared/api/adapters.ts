@@ -16,7 +16,7 @@ function equipment(amenity: components['schemas']['entities.Amenity']): SpaceEqu
   return { icon: icon.includes('wifi') ? 'wifi' : icon.includes('board') ? 'whiteboard' : icon.includes('projector') ? 'projector' : 'table', label: amenity.name ?? 'Оборудование' }
 }
 export function mapApiUserToUser(user?: ApiUser): User {
-  return { id: user?.user_id ?? 0, firstName: user?.first_name ?? '', lastName: user?.last_name ?? '', status: user?.occupation ?? '', role: user?.role ?? 'student', notificationsAllowed: user?.notifications_allowed ?? false }
+  return { id: user?.user_id ?? 0, firstName: user?.first_name ?? '', lastName: user?.last_name ?? '', status: user?.occupation ?? '', role: user?.role ?? 'student' }
 }
 export function mapApiUserToStudentProfile(user?: ApiUser): StudentProfile {
   return { firstName: user?.first_name ?? '', lastName: user?.last_name ?? '', middleName: user?.patronymic ?? '', status: user?.occupation ?? '', vkDisplayName: user?.first_name ?? '' }

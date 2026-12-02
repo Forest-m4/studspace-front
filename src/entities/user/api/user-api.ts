@@ -1,3 +1,3 @@
-import { authSync, getMe, patchMe, patchNotifications } from '@/shared/api/studspace'
+import { authSync, getMe, patchMe } from '@/shared/api/studspace'
 export { authSync, getMe }
-export const userApi = { getMe, patchMe, patchNotifications, authSync }
+export const userApi = { getMe, patchMe, authSync }

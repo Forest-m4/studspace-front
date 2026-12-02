@@ -16,7 +16,6 @@ export async function getMe() { const { data } = await api.GET('/me'); return re
 export async function patchMe(body: components['schemas']['api.PatchMeRequest']) {
   const { data } = await api.PATCH('/me', { body }); return required(data)
 }
-export async function patchNotifications(allowed: boolean) { await api.PATCH('/me/notifications', { body: { allowed } }) }
 export async function getSchedule(from: string, to: string) {
   const { data } = await api.GET('/schedule', { params: { query: { from, to } } }); return required(data)
 }

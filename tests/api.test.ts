@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ApiRequestError } from '@/shared/api/errors'
-import { createBooking, patchNotifications } from '@/shared/api/studspace'
+import { createBooking } from '@/shared/api/studspace'
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -11,10 +10,5 @@ describe('API failures', () => {
     } }), { status: 422, headers: { 'Content-Type': 'application/json' } })))
     await expect(createBooking({ space_id: 1, title: '', starts_at: '', ends_at: '', purpose: '', people_count: 1 }))
       .rejects.toMatchObject({ status: 422, fields: { title: 'Укажите название' } })
-  })
-
-  it('does not treat rejected notification settings as success', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('', { status: 500 })))
-    await expect(patchNotifications(true)).rejects.toBeInstanceOf(ApiRequestError)
   })
 })
