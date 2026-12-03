@@ -62,7 +62,7 @@ it('shows only available schedule data for another applicant’s pending booking
   const dialog = await screen.findByRole('dialog', { name: 'Встреча клуба' })
   expect(await within(dialog).findByText(/Подробные сведения этой заявки недоступны/)).toBeTruthy()
   expect(within(dialog).getByText('Мария Петрова')).toBeTruthy()
-  expect(within(dialog).queryByText('Для чего')).toBeNull()
+  expect(within(dialog).queryByText('Описание мероприятия')).toBeNull()
   expect(mine).not.toHaveBeenCalled()
   expect(admin).not.toHaveBeenCalled()
   expect(feed).not.toHaveBeenCalled()

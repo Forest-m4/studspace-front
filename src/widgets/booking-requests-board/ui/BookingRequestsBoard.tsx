@@ -48,7 +48,7 @@ export function BookingRequestsBoard() {
           <Field label="Телефон ответственного" value={request.phone || 'Не указан'} />
           <Field label="Дата" value={request.dateLabel} /><div className="grid grid-cols-2 gap-3"><Field label="С" value={request.fromTime} /><Field label="До" value={request.toTime} /></div>
           <Field label="Название мероприятия" value={request.title?.trim() || 'Без названия'} />
-          <Field label="Для чего" value={request.purpose} /><Field label="Сколько человек" value={request.peopleCount + (request.peopleLimit ? ' из ' + request.peopleLimit : '')} />
+          <Field label="Описание мероприятия" value={request.purpose} /><Field label="Сколько человек" value={request.peopleCount + (request.peopleLimit ? ' из ' + request.peopleLimit : '')} />
           {request.warningText && <p className="flex gap-2 whitespace-pre-line rounded-xl bg-[#fff7e8] p-3 text-[13px] text-[#99621b]"><AlertTriangle size={17} className="shrink-0" />{request.warningText}</p>}
           {request.decisionReason && <div className="rounded-xl bg-[#fff0f2] p-3 text-[13px] text-[#9a3548]"><p className="mb-1 font-semibold">{request.decisionReasonTitle || 'Причина отказа'}</p><p>{request.decisionReason}</p></div>}
           {request.decisionMeta && <p className="border-t border-brand-border pt-2 text-[12px] text-brand-muted">{request.decisionMeta}</p>}

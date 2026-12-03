@@ -33,7 +33,7 @@ export function BookingDetailsModal({ booking, ownerName, loadDetails, onClose }
       {applicant && <div className="col-span-2"><Detail label="Заявитель">{applicant}</Detail></div>}
       {details.student_group && <div className="col-span-2"><Detail label="Студенческая группа">{details.student_group}</Detail></div>}
       {details.phone && <div className="col-span-2"><Detail label="Телефон ответственного">{details.phone}</Detail></div>}
-      {full && <><div className="col-span-2"><Detail label="Для чего">{details.purpose || 'Не указано'}</Detail></div>
+      {full && <><div className="col-span-2"><Detail label="Описание мероприятия">{details.purpose || 'Не указано'}</Detail></div>
         <Detail label="Количество человек">{details.people_count ?? 'Не указано'}</Detail>
         {details.created_at && <Detail label="Заявка создана">{formatDateLabel(details.created_at)}, {formatTime(details.created_at)}</Detail>}
         {details.reject_reason?.text && <div className="col-span-2"><Detail label={details.reject_reason.title || 'Причина отказа'}>{details.reject_reason.text}</Detail></div>}</>}

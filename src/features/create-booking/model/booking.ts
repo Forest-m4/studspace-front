@@ -32,7 +32,7 @@ export function validateBookingDraft(draft: NewBookingDraft, availability?: Avai
   if (options?.requirePhone !== false && !normalizedBookingPhone(draft.phone)) errors.phone = 'Укажите номер: +7 или 8 и 10 цифр'
   if (!draft.spaceId) errors.space_id = 'Выберите помещение'
   if ([...payload.title].length < 1 || [...payload.title].length > 150) errors.title = 'Название: от 1 до 150 символов'
-  if ([...payload.purpose].length < 1 || [...payload.purpose].length > 150) errors.purpose = 'Цель: от 1 до 150 символов'
+  if ([...payload.purpose].length < 1 || [...payload.purpose].length > 150) errors.purpose = 'Описание: от 1 до 150 символов'
   if (!Number.isInteger(draft.peopleCount) || draft.peopleCount < 1 || draft.peopleCount > draft.peopleLimit) errors.people_count = 'Укажите от 1 до ' + draft.peopleLimit + ' человек'
   const start = Date.parse(payload.starts_at), end = Date.parse(payload.ends_at)
   if (!Number.isFinite(start) || start <= now.getTime()) errors.starts_at = 'Начало должно быть в будущем'
