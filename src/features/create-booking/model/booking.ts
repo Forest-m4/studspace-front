@@ -11,16 +11,25 @@ export function includeScheduleBusy(availability: Availability, items: component
   const unique = new Map(busy.map(slot => [Date.parse(slot.starts_at ?? '') + ':' + Date.parse(slot.ends_at ?? ''), slot]))
   return { ...availability, busy: [...unique.values()].sort((a, b) => Date.parse(a.starts_at ?? '') - Date.parse(b.starts_at ?? '')) }
 }
+export function normalizedBookingPhone(raw: string): string | undefined {
+  const compact = raw.trim().replace(/[\s().-]/g, '')
+  const digits = compact.replace(/\D/g, '')
+  const national = digits.length === 11 && (digits.startsWith('7') || digits.startsWith('8')) ? digits.slice(1) : ''
+  const prefixed = compact.startsWith('+7') || (compact.startsWith('8') && !compact.startsWith('+'))
+  if (!prefixed || !/^\d{10}$/.test(national)) return undefined
+  return '+7' + national
+}
 export function createBookingPayload(draft: NewBookingDraft) {
-  return { space_id: draft.spaceId, first_name: draft.firstName.trim(), last_name: draft.lastName.trim(), student_group: draft.studentGroup.trim(), title: draft.eventTitle.trim(), purpose: draft.purpose.trim(),
+  return { space_id: draft.spaceId, first_name: draft.firstName.trim(), last_name: draft.lastName.trim(), student_group: draft.studentGroup.trim(), phone: normalizedBookingPhone(draft.phone) ?? draft.phone.trim(), title: draft.eventTitle.trim(), purpose: draft.purpose.trim(),
     people_count: draft.peopleCount, starts_at: moscowDateTime(draft.dateISO, draft.fromTime), ends_at: moscowDateTime(draft.dateISO, draft.toTime) }
 }
-export function validateBookingDraft(draft: NewBookingDraft, availability?: Availability, now = new Date()) {
+export function validateBookingDraft(draft: NewBookingDraft, availability?: Availability, now = new Date(), options?: { requirePhone?: boolean }) {
   const errors: Record<string, string> = {}
   const payload = createBookingPayload(draft)
   if ([...payload.first_name].length < 1 || [...payload.first_name].length > 100) errors.first_name = 'Имя: от 1 до 100 символов'
   if ([...payload.last_name].length < 1 || [...payload.last_name].length > 100) errors.last_name = 'Фамилия: от 1 до 100 символов'
   if ([...payload.student_group].length < 1 || [...payload.student_group].length > 100) errors.student_group = 'Группа: от 1 до 100 символов'
+  if (options?.requirePhone !== false && !normalizedBookingPhone(draft.phone)) errors.phone = 'Укажите номер: +7 или 8 и 10 цифр'
   if (!draft.spaceId) errors.space_id = 'Выберите помещение'
   if ([...payload.title].length < 1 || [...payload.title].length > 150) errors.title = 'Название: от 1 до 150 символов'
   if ([...payload.purpose].length < 1 || [...payload.purpose].length > 150) errors.purpose = 'Цель: от 1 до 150 символов'

@@ -20,6 +20,7 @@ export const MOCK_NEW_BOOKING_DRAFT: NewBookingDraft = {
   firstName: 'Анна',
   lastName: 'Соколова',
   studentGroup: '25ВВВ4',
+  phone: '+7 999 123-45-67',
   dateISO: '2026-10-16',
   dateLabel: 'Пятница, 16 октября',
   fromTime: '15:00',

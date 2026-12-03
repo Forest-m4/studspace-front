@@ -28,7 +28,7 @@ export function NewBookingPage({ onClose }: NewBookingPageProps) {
     const candidate = params.get('date') || (source?.startsAt && toISODate(new Date(source.startsAt))) || today
     const validDate = /^\d{4}-\d{2}-\d{2}$/.test(candidate) && Number.isFinite(Date.parse(candidate + 'T12:00:00+03:00')) && toISODate(new Date(candidate + 'T12:00:00+03:00')) === candidate
     return { spaceId: Number(params.get('spaceId')) || source?.spaceId || 0,
-      firstName: source?.firstName ?? user.first_name ?? '', lastName: source?.lastName ?? user.last_name ?? '', studentGroup: source?.studentGroup ?? '',
+      firstName: source?.firstName ?? user.first_name ?? '', lastName: source?.lastName ?? user.last_name ?? '', studentGroup: source?.studentGroup ?? '', phone: source?.phone ?? '',
       dateISO: validDate && candidate >= today ? candidate : today, dateLabel: '', fromTime: params.get('from') || (source?.startsAt ? formatTime(source.startsAt) : ''), toTime: params.get('to') || (source?.endsAt ? formatTime(source.endsAt) : ''),
       eventTitle: source?.title || '', purpose: source?.purpose || '', peopleCount: source?.peopleCount || 1, peopleLimit: 0 }
   })
@@ -56,14 +56,14 @@ export function NewBookingPage({ onClose }: NewBookingPageProps) {
   const close = () => { if (!busy) { if (onClose) onClose(); else navigate(routes.bookings) } }
   const submit = async () => {
     if (busy || !availability.data || availability.loading || availability.error) return
-    const errors = validateBookingDraft(draft, data)
+    const errors = validateBookingDraft(draft, data, new Date(), { requirePhone: !reschedule })
     setFields(errors); setError('')
     if (Object.keys(errors).length) return
     setBusy(true)
     try {
       const currentAvailability = await loadAvailability()
       if (!currentAvailability) return
-      const currentErrors = validateBookingDraft(draft, currentAvailability)
+      const currentErrors = validateBookingDraft(draft, currentAvailability, new Date(), { requirePhone: !reschedule })
       if (Object.keys(currentErrors).length) { setFields(currentErrors); availability.reload(); return }
       const payload = createBookingPayload(draft)
       if (reschedule) await bookingApi.rescheduleBooking(source!.bookingId!, { space_id: payload.space_id, starts_at: payload.starts_at, ends_at: payload.ends_at })

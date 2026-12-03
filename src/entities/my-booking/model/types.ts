@@ -7,6 +7,7 @@ export interface MyBooking {
   firstName?: string
   lastName?: string
   studentGroup?: string
+  phone?: string
   tab: MyBookingTab
   status: MyBookingStatus
   createdAtLabel?: string

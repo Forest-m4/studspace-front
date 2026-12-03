@@ -1558,6 +1558,8 @@ export interface components {
             starts_at?: string;
             status?: components["schemas"]["entities.BookingStatus"];
             student_group?: string;
+            /** @description Телефон ответственного */
+            phone?: string;
             title?: string;
             user?: components["schemas"]["entities.User"];
         };
@@ -1595,6 +1597,8 @@ export interface components {
             starts_at?: string;
             status?: components["schemas"]["entities.BookingStatus"];
             student_group?: string;
+            /** @description Телефон ответственного */
+            phone?: string;
             title?: string;
         };
         "api.BookingDecision": {
@@ -1645,6 +1649,8 @@ export interface components {
             starts_at: string;
             /** @description Учебная группа, обязательное поле, от 1 до 100 символов. */
             student_group: string;
+            /** @description Телефон ответственного: +7 или 8 и 10 цифр */
+            phone: string;
             title: string;
         };
         "api.Home": {

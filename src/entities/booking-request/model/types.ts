@@ -14,6 +14,7 @@ export interface BookingRequest {
   lastName: string
   firstName: string
   studentGroup?: string
+  phone?: string
   dateLabel: string
   fromTime: string
   toTime: string

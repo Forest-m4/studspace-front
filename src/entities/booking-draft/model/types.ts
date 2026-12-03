@@ -10,6 +10,7 @@ export interface NewBookingDraft {
   firstName: string
   lastName: string
   studentGroup: string
+  phone: string
   dateISO: string
   dateLabel: string
   fromTime: string
