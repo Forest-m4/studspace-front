@@ -10,6 +10,8 @@
   --color-brand-bg: #efeff1;
   --color-brand-green: #2e9e6b;
 }
+html, body, #root { width: 100%; min-width: 0; min-height: 100%; overflow-x: hidden; overflow-x: clip; }
+html, body { overscroll-behavior-x: none; }
 body { font-family: var(--font-sans); background: #efeff1; color: #1f1a3d; margin: 0; -webkit-font-smoothing: antialiased; }
 * { box-sizing: border-box; }
 button, input, textarea { font: inherit; }
@@ -22,12 +24,16 @@ input,textarea { min-width: 0; }
 @media (max-width: 600px) {
   .vk-mini-app .page-shell { padding-top: max(96px, calc(24px + env(safe-area-inset-top, 0px))); }
 }
-.form-page { padding: 20px 20px 40px; background: white; min-height: 100dvh; }
+.form-page { width: 100%; max-width: 480px; padding: 20px 20px 40px; overflow-x: hidden; background: white; min-height: 100dvh; }
 @media (max-width: 600px) {
   .vk-mini-app .form-page { padding-top: max(96px, calc(20px + env(safe-area-inset-top, 0px))); }
 }
 .field-label { display: block; font-size: 14px; font-weight: 500; }
 .field-input { display: block; width: 100%; min-height: 52px; border: 1px solid transparent; border-radius: 14px; background: #f4f4f8; color: #1f1a3d; padding: 12px 15px; font-size: 15px; font-weight: 400; }
+@media (max-width: 600px) {
+  /* iOS Safari zooms focused form controls below 16px, leaving the page pannable. */
+  .field-input { font-size: 16px; }
+}
 .field-input:focus { border-color: #6867e9; outline: none; }
 .field-input[aria-invalid=true] { border-color: #bd3f56; }
 .field-input[readonly] { color: #7e78a8; }
