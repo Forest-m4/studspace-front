@@ -31,6 +31,10 @@ export function HomePage() {
     finally { setUpdating(false) }
   }
   return <main className="page-shell flex flex-col gap-4">
+    <header className="pl-1">
+      <h1 className="text-[22px] leading-7 font-extrabold tracking-[-0.035em]">StudSpace</h1>
+      <p className="text-[12px] leading-4 text-[#686182]">by <span className="font-bold">ЦПТ</span></p>
+    </header>
     <AppHeader user={mapApiUserToUser(user)} hasNotifications={user.notifications_allowed}
       onProfileClick={() => navigate(routes.profile)} onNotificationsClick={() => { void toggleNotifications() }} notificationsBusy={updating} />
     {error && <ErrorState message={error} />}
