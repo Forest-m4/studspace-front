@@ -68,6 +68,10 @@ input,textarea { min-width: 0; }
 nav { padding-bottom: env(safe-area-inset-bottom, 0px); }
 .loading-dot { display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 50%; background: #6867e9; animation: pulse 1.2s infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: no-preference) {
+  .home-loading-indicator { animation: home-loading-sweep 1.35s ease-in-out infinite alternate; }
+  @keyframes home-loading-sweep { from { transform: translateX(0); } to { transform: translateX(233.333%); } }
+}
 @media (max-width: 360px) { .tab-list button { padding: 7px 6px; font-size: 12px; } .page-shell { padding-left: 12px; padding-right: 12px; } }
 
 button.field-input { display: flex; }
