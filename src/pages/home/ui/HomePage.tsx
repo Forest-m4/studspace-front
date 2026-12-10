@@ -44,7 +44,7 @@ export function HomePage() {
     } catch (reason) { setError(errorMessage(reason)) }
     finally { setUpdating(false) }
   }
-  return <main className="page-shell flex flex-col gap-4">
+  return <main className="page-shell home-page flex flex-col gap-4">
     <AppHeader user={mapApiUserToUser(user)} hasNotifications={user.notifications_allowed}
       onProfileClick={() => navigate(routes.profile)} onNotificationsClick={() => { void toggleNotifications() }} notificationsBusy={updating} />
     {error && <ErrorState message={error} />}
